@@ -1,5 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
+import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
 
 import note from "../../public/NoteKeeper.png";
 import fyp from "../../public/fyp.png";
@@ -14,55 +15,55 @@ function Portfolio() {
       id: 1,
       logo: hospital,
       name: "PulseCare",
-      title: " Hospital Management Sytem",
-      detail: "CRUD Application in Mern Stack with Admin Pannel",
+      title: "Hospital Management System",
+      detail: "CRUD application in MERN stack with an admin panel.",
+      tags: ["MongoDB", "Express", "React", "Node"],
       link: "https://github.com/Fahad350/HospitalApp",
-      // link1: "https://www.google.com/",
     },
     {
       id: 2,
       logo: book,
       name: "BookStore",
-      title: "Book Store Application ",
-      detail: "Mern Stack Application with Authentication and Authorization",
+      title: "Book Store Application",
+      detail: "MERN stack application with authentication and authorization.",
+      tags: ["MongoDB", "React", "Node", "JWT"],
       link: "https://github.com/Fahad350/bookstore",
-      // link1: "https://www.google.com/",
     },
     {
       id: 3,
       logo: gym,
       name: "Edge Fitness Club",
-      title: "Gym Application ",
-      detail: "Mern Stack Application with Authentication and Authorization",
+      title: "Gym Application",
+      detail: "MERN stack application with authentication and authorization.",
+      tags: ["MongoDB", "React", "Node", "JWT"],
       link: "https://github.com/Fahad350/Gym-Web",
-      // link1: "https://www.google.com/",
     },
     {
       id: 4,
       logo: restaurant,
       name: "The Golden Fork",
-      title: " Restaurant Application",
-      detail: "Mern Stack Web Application With Reservation Feature",
+      title: "Restaurant Application",
+      detail: "MERN stack web application with a reservation feature.",
+      tags: ["MongoDB", "React", "Node", "Express"],
       link: "https://github.com/Fahad350/Restaurant",
-      // link1: "https://www.google.com/",
     },
     {
       id: 5,
       logo: fyp,
       name: "FYP (EEMIS)",
-      title: " Elementory Education Mangement System ",
-      detail: "CRUD Application in Php and Mysql",
+      title: "Elementary Education Management System",
+      detail: "CRUD application built with PHP and MySQL.",
+      tags: ["PHP", "MySQL", "Bootstrap"],
       link: "https://github.com/Fahad350/FYP-in-php/blob/main/4%20Final%20Deliverable/bc190402608/EEMIS1-min.gif",
-      // link1: "https://www.google.com/",
     },
     {
       id: 6,
       logo: note,
       name: "Notes",
-      title: " Note Keeping App in MERN",
-      detail: "In this app we used CRUD Operations and States Manage",
+      title: "Note Keeping App in MERN",
+      detail: "CRUD operations with state management across the app.",
+      tags: ["MongoDB", "React", "Node"],
       link: "https://github.com/Fahad350/NoteKeepingApp",
-      // link1: "https://www.google.com/",
     },
   ];
 
@@ -72,75 +73,95 @@ function Portfolio() {
   };
 
   return (
-    <div
-      name="Portfolio"
-      className="bg-[url('/portfolio.jpg')] bg-no-repeat bg-center bg-cover text-white"
-    >
-      <div className="max-w-screen-2xl container mx-auto px-4 sm:px-8 md:px-12 lg:px-20 my-0">
-        <br />
-        <motion.h1
-          className="font-bold text-4xl text-green-500 text-center"
+    <div name="Portfolio" className="px-4 md:px-20 py-24">
+      <div className="max-w-screen-2xl mx-auto">
+        <motion.div
+          className="text-center mb-4"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+        >
+          <span className="text-xs md:text-sm font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-400/10 border border-cyan-400/30 rounded-full px-4 py-1">
+            My Work
+          </span>
+        </motion.div>
+        <motion.h1
+          className="font-extrabold text-4xl md:text-5xl gradient-text text-center"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
           variants={fadeInUp}
           transition={{ duration: 0.8 }}
         >
           Portfolio
         </motion.h1>
-        <br />
-        <motion.span
-          className="block text-2xl underline text-white font-semibold text-center"
+        <motion.p
+          className="text-center text-gray-400 mt-3 mb-12"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={fadeInUp}
           transition={{ duration: 1 }}
         >
-          Featured Projects
-        </motion.span>
-        <br />
+          A selection of projects I've built and shipped
+        </motion.p>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 space-x-4 space-y-3 mt-4">
-          {cardItem.map(
-            ({ id, logo, name, title, detail, link, link1 }, index) => (
-              <motion.div
-                key={id}
-                className="bg-blue-950 md:w-[340px] md:h-[350px] rounded-xl p-4 shadow-xl cursor-pointer hover:scale-110 duration-300"
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: false, amount: 0.2 }}
-                variants={fadeInUp}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-              >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {cardItem.map(({ id, logo, name, title, detail, tags, link }, index) => (
+            <motion.div
+              key={id}
+              className="group relative glass rounded-2xl overflow-hidden shadow-xl hover:shadow-cyan-500/10 transition-shadow duration-300"
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, amount: 0.2 }}
+              variants={fadeInUp}
+              whileHover={{ y: -8 }}
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+            >
+              <div className="relative h-48 overflow-hidden bg-white/5">
                 <img
                   src={logo}
                   alt={name}
-                  className="w-85 h-35 object-contain mb-4 block mx-auto"
+                  className="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110"
                 />
-                <div>
-                  <div className="font-bold text-lg text-center">{name}</div>
-                  <div className="text-center">{title}</div>
-                  <p className="text-sm text-gray-400 text-center">{detail}</p>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </div>
+
+              <div className="p-5">
+                <h3 className="font-bold text-lg text-white">{name}</h3>
+                <p className="text-cyan-400 text-sm font-medium">{title}</p>
+                <p className="text-sm text-gray-400 mt-2 leading-relaxed">
+                  {detail}
+                </p>
+
+                <div className="flex flex-wrap gap-2 mt-4">
+                  {tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
                 </div>
-                <div className="mt-4 space-x-2 flex justify-center">
-                  <a href={link1} target="_blank" rel="noopener noreferrer">
-                    <button className="bg-blue-500 hover:bg-blue-400 text-white px-4 py-1 rounded cursor-pointer">
-                      Visit Website
-                    </button>
-                  </a>
-                  <a href={link} target="_blank" rel="noopener noreferrer">
-                    <button className="bg-green-700 hover:bg-green-500 text-white px-4 py-1 rounded cursor-pointer">
-                      Source Code
-                    </button>
+
+                <div className="mt-5">
+                  <a
+                    href={link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 px-4 py-2 rounded-lg transition-colors"
+                  >
+                    <FaGithub /> Source Code
+                    <FaExternalLinkAlt className="text-xs opacity-70" />
                   </a>
                 </div>
-              </motion.div>
-            )
-          )}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
-      <br />
     </div>
   );
 }

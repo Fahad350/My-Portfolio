@@ -16,21 +16,11 @@ import api from "../../public/api.png";
 function Experience() {
   const cardItem = [
     { id: 1, logo: nodejs, name: "Node JS", link: "https://nodejs.org" },
-    {
-      id: 2,
-      logo: expressjs,
-      name: "Express JS",
-      link: "https://expressjs.com",
-    },
+    { id: 2, logo: expressjs, name: "Express JS", link: "https://expressjs.com" },
     { id: 3, logo: reactjs, name: "React JS", link: "https://reactjs.org" },
     { id: 4, logo: mongodb, name: "Mongo DB", link: "https://www.mongodb.com" },
     { id: 5, logo: sql, name: "Mysql", link: "https://www.mysql.com" },
-    {
-      id: 6,
-      logo: tailwind,
-      name: "Tailwind CSS",
-      link: "https://tailwindcss.com",
-    },
+    { id: 6, logo: tailwind, name: "Tailwind CSS", link: "https://tailwindcss.com" },
     {
       id: 7,
       logo: javascript,
@@ -50,12 +40,7 @@ function Experience() {
       name: "CSS",
       link: "https://developer.mozilla.org/en-US/docs/Web/CSS",
     },
-    {
-      id: 11,
-      logo: bootstrap,
-      name: "Bootstrap",
-      link: "https://getbootstrap.com",
-    },
+    { id: 11, logo: bootstrap, name: "Bootstrap", link: "https://getbootstrap.com" },
     {
       id: 12,
       logo: api,
@@ -70,61 +55,67 @@ function Experience() {
   };
 
   return (
-    <div name="Experience">
-      <div className="max-w-screen-2xl container mx-auto px-4 sm:px-8 md:px-12 lg:px-20 my-0">
-        <br />
-        <motion.h1
-          className="font-bold text-4xl text-blue-400 text-center"
+    <div name="Experience" className="px-4 md:px-20 py-24">
+      <div className="max-w-screen-2xl mx-auto">
+        <motion.div
+          className="text-center mb-4"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
+          variants={fadeInUp}
+        >
+          <span className="text-xs md:text-sm font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-400/10 border border-cyan-400/30 rounded-full px-4 py-1">
+            Toolbox
+          </span>
+        </motion.div>
+        <motion.h1
+          className="font-extrabold text-4xl md:text-5xl gradient-text text-center"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
           variants={fadeInUp}
           transition={{ duration: 0.8 }}
         >
           Experience
         </motion.h1>
-        <br />
-        <motion.span
-          className="block text-2xl font-semibold text-center"
+        <motion.p
+          className="text-center text-gray-400 mt-3 mb-14"
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: false, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.2 }}
           variants={fadeInUp}
           transition={{ duration: 1 }}
         >
-          I have solid experience in these technologies
-        </motion.span>
-        <br />
+          I have solid, hands-on experience with these technologies
+        </motion.p>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-6 mt-4 justify-items-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-5 justify-items-center">
           {cardItem.map(({ id, logo, name, link }, index) => (
             <motion.a
               key={id}
               href={link}
               target="_blank"
               rel="noopener noreferrer"
-              className="bg-white rounded-full shadow-xl cursor-pointer hover:scale-110 duration-300 
-                         flex flex-col items-center justify-center text-center 
-                         w-32 h-32 sm:w-36 sm:h-36 md:w-40 md:h-40 p-4"
+              className="glass rounded-2xl cursor-pointer flex flex-col items-center justify-center text-center
+                         w-full aspect-square p-4 hover:border-cyan-400/40 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300"
               initial="hidden"
               whileInView="visible"
-              viewport={{ once: false, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.2 }}
+              whileHover={{ y: -6, scale: 1.04 }}
               variants={fadeInUp}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
+              transition={{ duration: 0.5, delay: index * 0.06 }}
             >
               <img
                 src={logo}
                 alt={name}
-                className="w-16 h-16 sm:w-20 sm:h-20 md:w-20 md:h-20 mb-2 object-contain"
+                className="w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 mb-2 object-contain"
               />
-              <div className="font-bold text-base sm:text-lg md:text-lg">
+              <div className="font-semibold text-xs sm:text-sm md:text-base text-gray-200">
                 {name}
               </div>
             </motion.a>
           ))}
         </div>
-        <br />
-        <br />
       </div>
     </div>
   );
