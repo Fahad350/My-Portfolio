@@ -115,10 +115,10 @@ function Home() {
 
             <Reveal delay={0.35} amount={0.1}>
               <p className="text-sm md:text-base t-muted leading-relaxed max-w-2xl">
-                I'm a passionate web developer with hands-on experience across
-                both front-end and back-end development, dedicated to creating
-                dynamic, responsive, and user-friendly applications that exceed
-                client expectations. I work with the MERN Stack (MongoDB,
+                I'm a passionate web developer with 1 year of hands-on
+                experience across both front-end and back-end development,
+                dedicated to creating dynamic, responsive, and user-friendly
+                applications that exceed client expectations. I work with the MERN Stack (MongoDB,
                 Express.Js, React.Js, Node.Js) and with Ruby on Rails backed by
                 PostgreSQL, and I build Shopify apps — including an inventory
                 sync app that keeps stock levels consistent across stores
