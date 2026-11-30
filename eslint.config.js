@@ -23,7 +23,19 @@ export default defineConfig([
       },
     },
     rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
+      // `motion` is only ever referenced as a JSX member expression
+      // (<motion.div />). Detecting that needs eslint-plugin-react's
+      // jsx-uses-vars rule, which isn't installed here, so exempt it
+      // explicitly rather than disabling unused-var checking outright.
+      'no-unused-vars': [
+        'error',
+        {
+          varsIgnorePattern: '^(motion|AnimatePresence|[A-Z_])',
+          // Components destructured from props/map callbacks ({ icon: Icon })
+          // are used as <Icon />, which is JSX-only usage too.
+          argsIgnorePattern: '^[A-Z_]',
+        },
+      ],
     },
   },
 ])

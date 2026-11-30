@@ -1,168 +1,297 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import React, { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiGithub, FiExternalLink, FiX, FiFilter, FiMaximize2 } from "react-icons/fi";
+import Section from "../ui/Section";
+import SectionHeading from "../ui/SectionHeading";
+import Reveal from "../ui/Reveal";
+import TiltCard from "../ui/TiltCard";
 
-import note from "../../public/NoteKeeper.png";
-import fyp from "../../public/fyp.png";
-import restaurant from "../../public/Resturant.png";
-import hospital from "../../public/Hospital-App.png";
-import book from "../../public/BookStore.png";
-import gym from "../../public/Gym-App.png";
+const projects = [
+  {
+    id: 1,
+    logo: "/Hospital-App.png",
+    name: "PulseCare",
+    title: "Hospital Management System",
+    detail: "CRUD application in MERN stack with an admin panel.",
+    tags: ["MongoDB", "Express", "React", "Node"],
+    link: "https://github.com/Fahad350/HospitalApp",
+  },
+  {
+    id: 2,
+    logo: "/BookStore.png",
+    name: "BookStore",
+    title: "Book Store Application",
+    detail: "MERN stack application with authentication and authorization.",
+    tags: ["MongoDB", "React", "Node", "JWT"],
+    link: "https://github.com/Fahad350/bookstore",
+  },
+  {
+    id: 3,
+    logo: "/Gym-App.png",
+    name: "Edge Fitness Club",
+    title: "Gym Application",
+    detail: "MERN stack application with authentication and authorization.",
+    tags: ["MongoDB", "React", "Node", "JWT"],
+    link: "https://github.com/Fahad350/Gym-Web",
+  },
+  {
+    id: 4,
+    logo: "/Resturant.png",
+    name: "The Golden Fork",
+    title: "Restaurant Application",
+    detail: "MERN stack web application with a reservation feature.",
+    tags: ["MongoDB", "React", "Node", "Express"],
+    link: "https://github.com/Fahad350/Restaurant",
+  },
+  {
+    id: 5,
+    logo: "/fyp.png",
+    name: "FYP (EEMIS)",
+    title: "Elementary Education Management System",
+    detail: "CRUD application built with PHP and MySQL.",
+    tags: ["PHP", "MySQL", "Bootstrap"],
+    link: "https://github.com/Fahad350/FYP-in-php/blob/main/4%20Final%20Deliverable/bc190402608/EEMIS1-min.gif",
+  },
+  {
+    id: 6,
+    logo: "/NoteKeeper.png",
+    name: "Notes",
+    title: "Note Keeping App in MERN",
+    detail: "CRUD operations with state management across the app.",
+    tags: ["MongoDB", "React", "Node"],
+    link: "https://github.com/Fahad350/NoteKeepingApp",
+  },
+];
 
 function Portfolio() {
-  const cardItem = [
-    {
-      id: 1,
-      logo: hospital,
-      name: "PulseCare",
-      title: "Hospital Management System",
-      detail: "CRUD application in MERN stack with an admin panel.",
-      tags: ["MongoDB", "Express", "React", "Node"],
-      link: "https://github.com/Fahad350/HospitalApp",
-    },
-    {
-      id: 2,
-      logo: book,
-      name: "BookStore",
-      title: "Book Store Application",
-      detail: "MERN stack application with authentication and authorization.",
-      tags: ["MongoDB", "React", "Node", "JWT"],
-      link: "https://github.com/Fahad350/bookstore",
-    },
-    {
-      id: 3,
-      logo: gym,
-      name: "Edge Fitness Club",
-      title: "Gym Application",
-      detail: "MERN stack application with authentication and authorization.",
-      tags: ["MongoDB", "React", "Node", "JWT"],
-      link: "https://github.com/Fahad350/Gym-Web",
-    },
-    {
-      id: 4,
-      logo: restaurant,
-      name: "The Golden Fork",
-      title: "Restaurant Application",
-      detail: "MERN stack web application with a reservation feature.",
-      tags: ["MongoDB", "React", "Node", "Express"],
-      link: "https://github.com/Fahad350/Restaurant",
-    },
-    {
-      id: 5,
-      logo: fyp,
-      name: "FYP (EEMIS)",
-      title: "Elementary Education Management System",
-      detail: "CRUD application built with PHP and MySQL.",
-      tags: ["PHP", "MySQL", "Bootstrap"],
-      link: "https://github.com/Fahad350/FYP-in-php/blob/main/4%20Final%20Deliverable/bc190402608/EEMIS1-min.gif",
-    },
-    {
-      id: 6,
-      logo: note,
-      name: "Notes",
-      title: "Note Keeping App in MERN",
-      detail: "CRUD operations with state management across the app.",
-      tags: ["MongoDB", "React", "Node"],
-      link: "https://github.com/Fahad350/NoteKeepingApp",
-    },
-  ];
+  const [filter, setFilter] = useState("All");
+  const [selected, setSelected] = useState(null);
 
-  const fadeInUp = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0 },
-  };
+  // Filters are derived from the projects themselves, so adding a project
+  // automatically adds its stack to the filter bar.
+  const filters = useMemo(() => {
+    const all = new Set(projects.flatMap((p) => p.tags));
+    return ["All", ...[...all].sort()];
+  }, []);
+
+  // Modal: lock the page and honour Escape.
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e) => e.key === "Escape" && setSelected(null);
+    document.body.classList.add("app-locked");
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.classList.remove("app-locked");
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [selected]);
+
+  const visible = useMemo(
+    () =>
+      filter === "All"
+        ? projects
+        : projects.filter((p) => p.tags.includes(filter)),
+    [filter]
+  );
 
   return (
-    <div name="Portfolio" className="px-4 md:px-20 py-24">
-      <div className="max-w-screen-2xl mx-auto">
-        <motion.div
-          className="text-center mb-4"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeInUp}
-        >
-          <span className="text-xs md:text-sm font-semibold tracking-wider uppercase text-cyan-400 bg-cyan-400/10 border border-cyan-400/30 rounded-full px-4 py-1">
-            My Work
-          </span>
-        </motion.div>
-        <motion.h1
-          className="font-extrabold text-4xl md:text-5xl gradient-text text-center"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeInUp}
-          transition={{ duration: 0.8 }}
-        >
-          Portfolio
-        </motion.h1>
-        <motion.p
-          className="text-center text-gray-400 mt-3 mb-12"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-          variants={fadeInUp}
-          transition={{ duration: 1 }}
-        >
-          A selection of projects I've built and shipped
-        </motion.p>
+    <Section id="Portfolio" wide>
+      <SectionHeading
+        eyebrow="My Work"
+        title="Portfolio"
+        subtitle="A selection of projects I've built and shipped"
+      />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {cardItem.map(({ id, logo, name, title, detail, tags, link }, index) => (
+      {/* Filter bar */}
+      <Reveal direction="none" className="mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <span className="flex items-center gap-1.5 font-mono-ui text-[0.65rem] uppercase tracking-[0.2em] t-muted mr-1">
+            <FiFilter size={12} /> Filter
+          </span>
+          {filters.map((tag) => {
+            const isActive = filter === tag;
+            return (
+              <button
+                key={tag}
+                onClick={() => setFilter(tag)}
+                aria-pressed={isActive}
+                className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium cursor-pointer transition-colors duration-300 border ${
+                  isActive
+                    ? "text-white border-transparent"
+                    : "t-body border-hair hover:t-accent"
+                }`}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="filter-pill"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)]"
+                    transition={{ type: "spring", stiffness: 320, damping: 30 }}
+                  />
+                )}
+                <span className="relative z-10">{tag}</span>
+              </button>
+            );
+          })}
+        </div>
+      </Reveal>
+
+      {/* Grid */}
+      <motion.div
+        layout
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+      >
+        <AnimatePresence mode="popLayout">
+          {visible.map((project, index) => (
             <motion.div
-              key={id}
-              className="group relative glass rounded-2xl overflow-hidden shadow-xl hover:shadow-cyan-500/10 transition-shadow duration-300"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={fadeInUp}
-              whileHover={{ y: -8 }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
+              key={project.id}
+              layout
+              initial={{ opacity: 0, y: 36, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.92, transition: { duration: 0.2 } }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.55,
+                delay: index * 0.06,
+                ease: [0.22, 1, 0.36, 1],
+              }}
             >
-              <div className="relative h-48 overflow-hidden bg-white/5">
+              <TiltCard className="group h-full flex flex-col overflow-hidden !rounded-2xl">
+                <div className="relative h-44 overflow-hidden bg-[rgb(var(--surface)/var(--surface-alpha-2))]">
+                  <img
+                    src={project.logo}
+                    alt={`${project.name} screenshot`}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-contain p-4 transition-transform duration-700 group-hover:scale-110"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+
+                  <button
+                    onClick={() => setSelected(project)}
+                    aria-label={`View details for ${project.name}`}
+                    className="absolute top-3 right-3 w-9 h-9 rounded-full glass flex items-center justify-center
+                               t-accent opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0
+                               transition-all duration-300 cursor-pointer"
+                  >
+                    <FiMaximize2 size={14} />
+                  </button>
+                </div>
+
+                <div className="p-5 flex flex-col flex-1">
+                  <h3 className="font-display font-bold text-lg t-head">
+                    {project.name}
+                  </h3>
+                  <p className="t-accent text-sm font-medium">{project.title}</p>
+                  <p className="text-sm t-muted mt-2 leading-relaxed">
+                    {project.detail}
+                  </p>
+
+                  <div className="flex flex-wrap gap-1.5 mt-4">
+                    {project.tags.map((tag) => (
+                      <span key={tag} className="inline-flex chip !text-[0.68rem]">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 pt-4 border-t border-hair flex items-center gap-3">
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-primary !py-2 !px-4 !text-sm flex-1"
+                    >
+                      <FiGithub /> Source Code
+                    </a>
+                    <button
+                      onClick={() => setSelected(project)}
+                      className="btn-ghost !py-2 !px-3 !text-sm cursor-pointer"
+                      aria-label={`Details about ${project.name}`}
+                    >
+                      Details
+                    </button>
+                  </div>
+                </div>
+              </TiltCard>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </motion.div>
+
+      {visible.length === 0 && (
+        <p className="text-center t-muted py-12">
+          No projects use “{filter}” yet.
+        </p>
+      )}
+
+      {/* Detail modal */}
+      <AnimatePresence>
+        {selected && (
+          <motion.div
+            className="fixed inset-0 z-[140] flex items-center justify-center p-4 md:p-8"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+          >
+            <div
+              className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+              onClick={() => setSelected(null)}
+            />
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={selected.name}
+              className="relative card w-full max-w-2xl max-h-[88vh] overflow-y-auto"
+              initial={{ y: 40, opacity: 0, scale: 0.96 }}
+              animate={{ y: 0, opacity: 1, scale: 1 }}
+              exit={{ y: 24, opacity: 0, scale: 0.96 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <button
+                onClick={() => setSelected(null)}
+                aria-label="Close details"
+                className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full glass flex items-center justify-center t-body hover:t-accent cursor-pointer"
+              >
+                <FiX size={16} />
+              </button>
+
+              <div className="h-56 md:h-64 bg-[rgb(var(--surface)/var(--surface-alpha-2))] border-b border-hair">
                 <img
-                  src={logo}
-                  alt={name}
-                  className="w-full h-full object-contain p-4 transition-transform duration-500 group-hover:scale-110"
+                  src={selected.logo}
+                  alt={`${selected.name} screenshot`}
+                  className="w-full h-full object-contain p-6"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
 
-              <div className="p-5">
-                <h3 className="font-bold text-lg text-white">{name}</h3>
-                <p className="text-cyan-400 text-sm font-medium">{title}</p>
-                <p className="text-sm text-gray-400 mt-2 leading-relaxed">
-                  {detail}
-                </p>
+              <div className="p-6 md:p-8">
+                <h3 className="font-display font-extrabold text-2xl md:text-3xl t-head">
+                  {selected.name}
+                </h3>
+                <p className="t-accent font-medium mt-1">{selected.title}</p>
+                <p className="t-body mt-4 leading-relaxed">{selected.detail}</p>
 
-                <div className="flex flex-wrap gap-2 mt-4">
-                  {tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-xs px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-gray-300"
-                    >
+                <div className="flex flex-wrap gap-2 mt-6">
+                  {selected.tags.map((tag) => (
+                    <span key={tag} className="inline-flex chip">
                       {tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="mt-5">
-                  <a
-                    href={link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 px-4 py-2 rounded-lg transition-colors"
-                  >
-                    <FaGithub /> Source Code
-                    <FaExternalLinkAlt className="text-xs opacity-70" />
-                  </a>
-                </div>
+                <a
+                  href={selected.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-7 w-full"
+                >
+                  <FiGithub /> Source Code <FiExternalLink size={13} />
+                </a>
               </div>
             </motion.div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </Section>
   );
 }
 
